@@ -2,13 +2,13 @@ import { Map as MaplibreMap } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { MapContext } from "../contexts/MapContext";
 
-type Latetude = number;
+type Latitude = number;
 type Longitude = number;
 
 interface MapProps {
   children?: React.ReactNode;
   styleUrl: string;
-  cordinate: [latitude: Latetude, longitude: Longitude];
+  cordinate: [latitude: Latitude, longitude: Longitude];
   zoom: number;
 }
 
