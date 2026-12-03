@@ -1,11 +1,6 @@
 import { Map as MaplibreMap } from "maplibre-gl";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-
-interface MapContextType {
-  map: MaplibreMap | null;
-}
-
-const MapContext = createContext<MapContextType>({ map: null });
+import { useEffect, useRef, useState } from "react";
+import { MapContext } from "../contexts/MapContext";
 
 type Latetude = number;
 type Longitude = number;
@@ -45,7 +40,7 @@ export const Map: React.FC<MapProps> = ({
       mapRef.current = null;
       setMap(null);
     };
-  }, []);
+  }, [styleUrl, cordinate, zoom]);
 
   return (
     <MapContext.Provider value={{ map }}>
@@ -62,5 +57,3 @@ export const Map: React.FC<MapProps> = ({
     </MapContext.Provider>
   );
 };
-
-export const useMap = () => useContext(MapContext);
