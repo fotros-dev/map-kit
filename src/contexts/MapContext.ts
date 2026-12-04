@@ -1,7 +1,7 @@
 import type { MapLibreMap } from "maplibre-gl";
 import { createContext } from "react";
 
-interface MapContextType {
+export interface MapContextType {
     map: MapLibreMap | null;
   }
   

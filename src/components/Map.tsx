@@ -1,5 +1,5 @@
 import { Map as MaplibreMap } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { MapContext } from "../contexts/MapContext";
 
 type Latitude = number;
@@ -10,6 +10,7 @@ interface MapProps {
   styleUrl: string;
   cordinate: [latitude: Latitude, longitude: Longitude];
   zoom: number;
+  ref?: React.RefObject<MaplibreMap | null>;
 }
 
 export const Map: React.FC<MapProps> = ({
@@ -17,10 +18,16 @@ export const Map: React.FC<MapProps> = ({
   styleUrl,
   zoom,
   children,
+  ref,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap>(null);
   const [map, setMap] = useState<MaplibreMap | null>(null);
+
+  useImperativeHandle<MaplibreMap | null, MaplibreMap | null>(
+    ref,
+    () => mapRef.current,
+  );
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -30,6 +37,7 @@ export const Map: React.FC<MapProps> = ({
       style: styleUrl,
       center: cordinate,
       zoom,
+      attributionControl: false,
     });
 
     mapRef.current = mapInstance;
