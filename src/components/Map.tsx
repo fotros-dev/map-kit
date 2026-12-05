@@ -1,16 +1,14 @@
 import { Map as MaplibreMap } from "maplibre-gl";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { MapContext } from "../contexts/MapContext";
-
-type Latitude = number;
-type Longitude = number;
+import type { Cordinate } from "../types/map";
 
 interface MapProps {
   children?: React.ReactNode;
   styleUrl: string;
-  cordinate: [latitude: Latitude, longitude: Longitude];
+  cordinate: Cordinate;
   zoom: number;
-  ref?: React.RefObject<MaplibreMap | null>;
+  ref?: React.Ref<MaplibreMap | null>;
 }
 
 export const Map: React.FC<MapProps> = ({
