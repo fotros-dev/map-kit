@@ -1,5 +1,5 @@
-import { Map as MaplibreMap } from "maplibre-gl";
-import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { MapLibreEvent, Map as MaplibreMap } from "maplibre-gl";
+import { useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { MapContext } from "../contexts/MapContext";
 import type { Cordinate } from "../types/map";
 
@@ -9,6 +9,9 @@ interface MapProps {
   cordinate: Cordinate;
   zoom: number;
   ref?: React.Ref<MaplibreMap | null>;
+  style?: React.CSSProperties;
+  className?: string;
+  onLoad?: (MapEvent: MapLibreEvent) => void;
 }
 
 export const Map: React.FC<MapProps> = ({
@@ -17,17 +20,15 @@ export const Map: React.FC<MapProps> = ({
   zoom,
   children,
   ref,
+  style,
+  onLoad,
+  className,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap>(null);
   const [map, setMap] = useState<MaplibreMap | null>(null);
 
-  useImperativeHandle<MaplibreMap | null, MaplibreMap | null>(
-    ref,
-    () => mapRef.current,
-  );
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const mapInstance = new MaplibreMap({
@@ -35,12 +36,11 @@ export const Map: React.FC<MapProps> = ({
       style: styleUrl,
       center: cordinate,
       zoom,
-      attributionControl: false,
     });
 
     mapRef.current = mapInstance;
     setMap(mapInstance);
-
+    mapInstance.on("load", (mapEvent) => onLoad?.(mapEvent));
     return () => {
       mapInstance.remove();
       mapRef.current = null;
@@ -48,16 +48,25 @@ export const Map: React.FC<MapProps> = ({
     };
   }, [styleUrl, cordinate, zoom]);
 
+  useImperativeHandle<MaplibreMap | null, MaplibreMap | null>(
+    ref,
+    () => mapRef.current,
+    [styleUrl, cordinate, zoom],
+  );
+
   return (
-    <MapContext.Provider value={{ map }}>
+    <MapContext.Provider value={map}>
       <div
         ref={containerRef}
-        style={{
-          width: "100%",
-          height: "100%",
-          position: "absolute",
-          inset: 0,
-        }}
+        style={
+          style ?? {
+            height: "100%",
+            width: "100%",
+            position: "absolute",
+            inset: 0,
+          }
+        }
+        className={className}
       />
       {children}
     </MapContext.Provider>
