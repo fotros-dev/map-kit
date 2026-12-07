@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useMap } from "../hooks/useMap";
 import { Marker as MaplibreMarker } from "maplibre-gl";
+import type { Cordinate } from "../types/map";
 
 interface MarkerProps {
-  cordinate: [number, number];
+  cordinate: Cordinate;
   color?: string;
   icon?: string;
 }

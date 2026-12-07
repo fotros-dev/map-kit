@@ -10,6 +10,7 @@ interface MapProps {
   zoom: number;
   ref?: React.Ref<MaplibreMap | null>;
   style?: React.CSSProperties;
+  renderWorldCopies?: boolean;
   className?: string;
   onLoad?: (MapEvent: MapLibreEvent) => void;
 }
@@ -23,6 +24,7 @@ export const Map: React.FC<MapProps> = ({
   style,
   onLoad,
   className,
+  renderWorldCopies = false,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap>(null);
@@ -36,6 +38,7 @@ export const Map: React.FC<MapProps> = ({
       style: styleUrl,
       center: cordinate,
       zoom,
+      renderWorldCopies,
     });
 
     mapRef.current = mapInstance;
